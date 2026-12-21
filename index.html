@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -685,12 +684,17 @@
                         </select>
                     </div>
                     <div>
-                
+                        <label for="jf-rate" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1">Starting Rate (INR)</label>
+                        <input type="number" id="jf-rate" required min="100" value="599" class="w-full h-10 px-3.5 rounded-xl border border-hairline text-sm focus:outline-none focus:border-emeraldbrand">
                     </div>
                 </div>
-                
-        
-            
+                <div>
+                    <label for="jf-payout" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1">UPI ID / Bank Account Ref</label>
+                    <input type="text" id="jf-payout" required placeholder="meera@okaxis" class="w-full h-10 px-3.5 rounded-xl border border-hairline text-sm focus:outline-none focus:border-emeraldbrand">
+                </div>
+                <div>
+                    <label for="jf-tags" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1">Portfolio Tags (comma separated)</label>
+                    <input type="text" id="jf-tags" placeholder="Event Posters, Reels, Brand Kits" class="w-full h-10 px-3.5 rounded-xl border border-hairline text-sm focus:outline-none focus:border-emeraldbrand">
                 </div>
                 <button type="submit" class="w-full py-3.5 rounded-xl bg-ink hover:bg-emeraldbrand text-white text-sm font-bold transition">
                     Publish Profile
@@ -837,12 +841,12 @@
                 { id: 6, name: 'Ananya Rao', category: 'Poster Design', rating: 4.9, completed: 46, price: 450, delivery: '18 hrs', tags: ['Menus', 'Thumbnails', 'Promo Kits'], payoutRef: 'ananya.art@okhdfc', available: 640, escrow: 360, earned: 1750, withdrawn: 750, initials: 'AR' }
             ],
             transactions: [
-                { ref: 'KH-3011', freelancer: 'Arjun', mode: 'Auto-Split', total: 500, fee: 100, payout: 400 },
+                { ref: 'KH-3011', freelancer: 'Arjun Nair', mode: 'Auto-Split', total: 500, fee: 100, payout: 400 },
                 { ref: 'KH-3012', freelancer: 'Neha Krishnan', mode: 'Escrow', total: 900, fee: 180, payout: 720 },
                 { ref: 'KH-3013', freelancer: 'Farhan Siddiqui', mode: 'Auto-Split', total: 1200, fee: 240, payout: 960 }
             ],
             withdrawals: [
-                { ref: 'WD-901', freelancerId: 1, freelancer: 'Arjun', destination: 'arjun.design@okaxis', amount: 571, status: 'Settled' },
+                { ref: 'WD-901', freelancerId: 1, freelancer: 'Arjun Nair', destination: 'arjun.design@okaxis', amount: 571, status: 'Settled' },
                 { ref: 'WD-902', freelancerId: 2, freelancer: 'Neha Krishnan', destination: 'neha.cuts@okhdfc', amount: 500, status: 'Processing' },
                 { ref: 'WD-903', freelancerId: 4, freelancer: 'Divya Menon', destination: 'divya.copy@okicici', amount: 350, status: 'Processing' }
             ]
