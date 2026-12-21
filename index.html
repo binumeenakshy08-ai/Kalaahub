@@ -1,0 +1,1351 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KalaaHub — Micro-Freelance Marketplace</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        canvas: '#F7F7F5',
+                        ink: '#0F172A',
+                        muted: '#475569',
+                        hairline: '#E5E7EB',
+                        emeraldbrand: '#047857',
+                        emeraldsoft: '#ECFDF5',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-modal {
+            animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-canvas text-ink font-sans antialiased selection:bg-emerald-100 selection:text-emerald-950 pb-24 md:pb-0">
+
+    <!-- ==================== STICKY HEADER ==================== -->
+    <header class="sticky top-0 z-30 bg-canvas/90 backdrop-blur-md border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="h-16 flex items-center justify-between gap-4">
+                <!-- Brand Mark -->
+                <a href="#marketplace" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-9 h-9 rounded-xl bg-ink text-white flex items-center justify-center shadow-xs group-hover:bg-emeraldbrand transition-colors">
+                        <i data-lucide="layers" class="w-4 h-4"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-display text-lg font-extrabold tracking-tight text-ink">KalaaHub</span>
+                        <span class="hidden sm:block text-[11px] font-medium text-muted">Micro-Freelance Marketplace</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden xl:flex items-center gap-1 text-sm font-medium text-muted">
+                    <a href="#marketplace" class="px-3 py-2 rounded-lg hover:text-ink hover:bg-white transition">Marketplace</a>
+                    <a href="#how-it-works" class="px-3 py-2 rounded-lg hover:text-ink hover:bg-white transition">How It Works</a>
+                    <a href="#wallet-center" class="px-3 py-2 rounded-lg hover:text-ink hover:bg-white transition">Wallet &amp; Withdraw</a>
+                    <a href="#owner-dashboard" class="px-3 py-2 rounded-lg hover:text-ink hover:bg-white transition">Owner Dashboard</a>
+                    <a href="#founder" class="px-3 py-2 rounded-lg hover:text-ink hover:bg-white transition">Founder</a>
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button
+                        type="button"
+                        onclick="openWalletModal()"
+                        class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-ink border border-hairline hover:bg-slate-50 transition"
+                    >
+                        <i data-lucide="wallet" class="w-3.5 h-3.5 text-emeraldbrand"></i>
+                        Open Wallet
+                    </button>
+                    <button
+                        type="button"
+                        onclick="openJoinModal()"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-ink text-white hover:bg-emeraldbrand transition"
+                    >
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        Join as Freelancer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 space-y-16 sm:space-y-20">
+
+        <!-- ==================== 1. HERO SECTION ==================== -->
+        <section class="bg-white rounded-3xl border border-hairline p-6 sm:p-10 lg:p-12 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emeraldsoft border border-emerald-200/80 text-emeraldbrand text-xs font-semibold">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                        <span id="hero-fee-pill">Automated Split &amp; Escrow · 20% Platform Fee</span>
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-ink leading-[1.08]">
+                        Hire creators and settle payouts with <span class="text-emeraldbrand">zero friction.</span>
+                    </h1>
+                    <p class="text-base text-muted leading-relaxed max-w-2xl">
+                        KalaaHub connects clients with independent poster designers, video editors, writers, and brand specialists. Choose instant split routing at checkout or escrow hold with flexible UPI and bank withdrawals.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#marketplace" class="px-5 py-3 rounded-xl bg-ink hover:bg-slate-800 text-white text-sm font-semibold transition">
+                            Browse Freelancers
+                        </a>
+                        <button type="button" onclick="openWalletModal()" class="px-5 py-3 rounded-xl bg-emeraldsoft hover:bg-emerald-100 text-emeraldbrand border border-emerald-200 text-sm font-semibold transition">
+                            Withdraw Earnings
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Stats Card -->
+                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3.5">
+                    <div class="rounded-2xl bg-canvas border border-hairline p-4 flex items-center justify-between">
+                        <div>
+                            <span class="block text-[11px] font-semibold uppercase tracking-wider text-muted">Active Freelancers</span>
+                            <span id="stat-freelancers" class="text-2xl font-display font-extrabold text-ink mt-0.5 block">6</span>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-white border border-hairline flex items-center justify-center text-ink">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-canvas border border-hairline p-4 flex items-center justify-between">
+                        <div>
+                            <span class="block text-[11px] font-semibold uppercase tracking-wider text-muted">Settlement Modes</span>
+                            <span class="text-lg font-display font-extrabold text-ink mt-0.5 block">Split / Escrow</span>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-white border border-hairline flex items-center justify-center text-emeraldbrand">
+                            <i data-lucide="repeat" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-canvas border border-hairline p-4 flex items-center justify-between">
+                        <div>
+                            <span class="block text-[11px] font-semibold uppercase tracking-wider text-muted">Current Platform Fee</span>
+                            <span id="stat-fee-pct" class="text-2xl font-display font-extrabold text-emeraldbrand mt-0.5 block">20%</span>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-emeraldsoft border border-emerald-200 flex items-center justify-center text-emeraldbrand">
+                            <i data-lucide="percent" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2 & 3. MARKETPLACE GRID + CONTROLS ==================== -->
+        <section id="marketplace" class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emeraldbrand">Marketplace</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink mt-0.5">Verified Specialists</h2>
+                    <p class="text-sm text-muted mt-1">Transparent starting rates in INR, clear delivery windows, and instant split or escrow checkout.</p>
+                </div>
+
+                <!-- Search & Sort Controls -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
+                    <div class="relative flex-1 sm:w-64">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input
+                            type="search"
+                            id="search-input"
+                            oninput="handleSearch(this.value)"
+                            placeholder="Search name, skill, tags..."
+                            class="w-full h-10 pl-10 pr-3.5 rounded-xl bg-white border border-hairline text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emeraldbrand"
+                        >
+                    </div>
+                    <select
+                        id="sort-select"
+                        onchange="handleSort(this.value)"
+                        aria-label="Sort freelancers"
+                        class="h-10 px-3.5 rounded-xl bg-white border border-hairline text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emeraldbrand"
+                    >
+                        <option value="rating-desc">Sort: Highest Rated</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Category Pills -->
+            <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+            <!-- Cards Grid -->
+            <div id="freelancer-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+
+            <!-- Empty Filter State -->
+            <div id="empty-state" class="hidden bg-white rounded-2xl border border-hairline p-10 text-center space-y-2">
+                <p class="font-display font-bold text-ink">No matching freelancers</p>
+                <p class="text-sm text-muted">Adjust your search query or reset category filters.</p>
+                <button type="button" onclick="resetFilters()" class="mt-2 px-4 py-2 rounded-xl bg-ink text-white text-xs font-semibold">
+                    Reset Filters
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 4. DOUBT-FREE GUIDES & FAQ ==================== -->
+        <section id="how-it-works" class="space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- For Customers -->
+                <div class="bg-white rounded-3xl border border-hairline p-6 sm:p-8 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-ink text-white flex items-center justify-center">
+                            <i data-lucide="user-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-muted">For Customers</span>
+                            <h3 class="font-display text-lg font-bold text-ink">How Hiring Works</h3>
+                        </div>
+                    </div>
+                    <ol class="space-y-3.5 text-sm text-muted">
+                        <li class="flex gap-3">
+                            <span class="w-6 h-6 rounded-full bg-canvas border border-hairline text-ink text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                            <span><strong class="text-ink">Pick a creator:</strong> Compare ratings, completed orders, tags, and INR starting rates.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="w-6 h-6 rounded-full bg-canvas border border-hairline text-ink text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                            <span><strong class="text-ink">Choose settlement mode:</strong> Route instant split payments or hold in escrow until brief approval.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="w-6 h-6 rounded-full bg-canvas border border-hairline text-ink text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                            <span><strong class="text-ink">Track with receipts:</strong> Every checkout displays the exact Freelancer Share and Platform Fee upfront.</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- For Freelancers -->
+                <div class="bg-white rounded-3xl border border-hairline p-6 sm:p-8 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emeraldsoft border border-emerald-200 text-emeraldbrand flex items-center justify-center">
+                            <i data-lucide="briefcase" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldbrand">For Freelancers</span>
+                            <h3 class="font-display text-lg font-bold text-ink">How Earnings &amp; Withdrawals Work</h3>
+                        </div>
+                    </div>
+                    <ol class="space-y-3.5 text-sm text-muted">
+                        <li class="flex gap-3">
+                            <span class="w-6 h-6 rounded-full bg-emeraldsoft text-emeraldbrand text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                            <span><strong class="text-ink">Publish your profile:</strong> Add your category, rate, portfolio tags, and UPI or bank payout reference.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="w-6 h-6 rounded-full bg-emeraldsoft text-emeraldbrand text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                            <span><strong class="text-ink">Collect net payouts:</strong> Completed escrow orders credit your Available Balance net of the Platform Fee.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="w-6 h-6 rounded-full bg-emeraldsoft text-emeraldbrand text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                            <span><strong class="text-ink">Withdraw anytime (₹200+):</strong> Request UPI or bank settlement in the Wallet Center and track status live.</span>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Accordion FAQ -->
+            <div class="bg-white rounded-3xl border border-hairline p-6 sm:p-8 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldbrand">Clarity First</span>
+                        <h3 class="font-display text-xl font-bold text-ink">Split Payment &amp; Escrow FAQ</h3>
+                    </div>
+                    <span class="text-xs font-medium text-muted bg-canvas border border-hairline px-3 py-1.5 rounded-full self-start sm:self-auto">
+                        Minimum Withdrawal: ₹200
+                    </span>
+                </div>
+
+                <div id="faq-list" class="divide-y divide-hairline"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. FREELANCER WALLET & WITHDRAW CENTER ==================== -->
+        <section id="wallet-center" class="bg-white rounded-3xl border border-hairline p-6 sm:p-8 lg:p-10 shadow-[0_1px_2px_rgba(15,23,42,0.04)] space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-hairline pb-5">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldbrand">Creator Payouts</span>
+                    <h2 class="font-display text-2xl font-extrabold text-ink mt-0.5">Wallet &amp; Withdraw Center</h2>
+                    <p class="text-sm text-muted mt-0.5">Inspect balances, update UPI/bank payout destinations, and request withdrawals.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <label for="section-wallet-select" class="text-xs font-semibold text-muted">Freelancer:</label>
+                    <select
+                        id="section-wallet-select"
+                        onchange="selectWalletFreelancer(this.value)"
+                        class="h-10 px-3.5 rounded-xl bg-canvas border border-hairline text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                    ></select>
+                </div>
+            </div>
+
+            <!-- Balance Strip -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="rounded-2xl bg-emeraldsoft/70 border border-emerald-200/80 p-4">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldbrand">Available Balance</span>
+                    <p id="sec-bal-available" class="text-2xl font-display font-extrabold text-ink mt-1">₹0</p>
+                </div>
+                <div class="rounded-2xl bg-canvas border border-hairline p-4">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Pending Escrow</span>
+                    <p id="sec-bal-escrow" class="text-2xl font-display font-extrabold text-ink mt-1">₹0</p>
+                </div>
+                <div class="rounded-2xl bg-canvas border border-hairline p-4">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Total Earned</span>
+                    <p id="sec-bal-earned" class="text-2xl font-display font-extrabold text-ink mt-1">₹0</p>
+                </div>
+                <div class="rounded-2xl bg-canvas border border-hairline p-4">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Total Withdrawn</span>
+                    <p id="sec-bal-withdrawn" class="text-2xl font-display font-extrabold text-ink mt-1">₹0</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Payout Method & Withdraw Form -->
+                <div class="lg:col-span-5 rounded-2xl bg-canvas border border-hairline p-5 space-y-5">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-ink">Payout Destination</h3>
+                            <span class="text-[11px] font-semibold text-emeraldbrand">Verified Ref</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <input
+                                type="text"
+                                id="sec-payout-ref"
+                                placeholder="UPI ID or Bank A/C ref"
+                                class="flex-1 h-10 px-3 rounded-xl bg-white border border-hairline text-sm text-ink focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                            >
+                            <button
+                                type="button"
+                                onclick="savePayoutDestination('section')"
+                                class="px-3.5 h-10 rounded-xl bg-white border border-hairline hover:bg-slate-50 text-xs font-semibold text-ink transition"
+                            >
+                                Save
+                            </button>
+                        </div>
+                    </div>
+
+                    <form onsubmit="submitWithdrawal(event, 'section')" class="space-y-3.5 pt-2 border-t border-hairline">
+                        <div class="flex items-center justify-between">
+                            <label for="sec-withdraw-amount" class="text-xs font-bold uppercase tracking-wider text-muted">Withdraw Amount (INR)</label>
+                            <span class="text-[11px] text-muted">Min ₹200</span>
+                        </div>
+                        <input
+                            type="number"
+                            id="sec-withdraw-amount"
+                            min="200"
+                            step="1"
+                            placeholder="Enter amount (e.g., 500)"
+                            class="w-full h-11 px-3.5 rounded-xl bg-white border border-hairline text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                        >
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="setQuickWithdraw(300, 'section')" class="px-3 py-1.5 rounded-lg bg-white border border-hairline text-xs font-semibold text-ink hover:border-emeraldbrand">₹300</button>
+                            <button type="button" onclick="setQuickWithdraw(500, 'section')" class="px-3 py-1.5 rounded-lg bg-white border border-hairline text-xs font-semibold text-ink hover:border-emeraldbrand">₹500</button>
+                            <button type="button" onclick="setQuickWithdraw(1000, 'section')" class="px-3 py-1.5 rounded-lg bg-white border border-hairline text-xs font-semibold text-ink hover:border-emeraldbrand">₹1,000</button>
+                            <button type="button" onclick="setMaxWithdraw('section')" class="px-3 py-1.5 rounded-lg bg-emeraldsoft border border-emerald-200 text-xs font-semibold text-emeraldbrand">Max</button>
+                        </div>
+                        <p id="sec-withdraw-error" class="hidden text-xs font-semibold text-rose-600"></p>
+                        <button
+                            type="submit"
+                            class="w-full py-3 rounded-xl bg-emeraldbrand hover:bg-emerald-800 text-white text-sm font-bold transition flex items-center justify-center gap-2"
+                        >
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            Withdraw Funds
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Payout History Table -->
+                <div class="lg:col-span-7 rounded-2xl border border-hairline overflow-hidden bg-white">
+                    <div class="px-5 py-3.5 bg-canvas border-b border-hairline flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-ink">Payout &amp; Withdrawal History</h3>
+                        <span class="text-xs text-muted">Instant queue sync</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="text-[11px] uppercase tracking-wider text-muted border-b border-hairline bg-white">
+                                    <th class="py-3 px-4 font-semibold">Ref</th>
+                                    <th class="py-3 px-4 font-semibold">Freelancer</th>
+                                    <th class="py-3 px-4 font-semibold">Destination</th>
+                                    <th class="py-3 px-4 font-semibold text-right">Amount</th>
+                                    <th class="py-3 px-4 font-semibold text-center">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="wallet-history-body" class="divide-y divide-hairline"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. OWNER DASHBOARD ==================== -->
+        <section id="owner-dashboard" class="bg-white rounded-3xl border border-hairline p-6 sm:p-8 lg:p-10 shadow-[0_1px_2px_rgba(15,23,42,0.04)] space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-hairline pb-5">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Platform Controls</span>
+                    <h2 class="font-display text-2xl font-extrabold text-ink mt-0.5">Owner Dashboard</h2>
+                    <p class="text-sm text-muted mt-0.5">Tune the Platform Fee (10%–40%), monitor revenue, and settle pending withdrawals.</p>
+                </div>
+
+                <div class="bg-canvas border border-hairline rounded-2xl px-4 py-3 flex items-center gap-4 min-w-[260px]">
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                            <span class="text-muted">Platform Fee</span>
+                            <span id="dash-fee-label" class="text-emeraldbrand">20%</span>
+                        </div>
+                        <input
+                            type="range"
+                            id="platform-fee-slider"
+                            min="10"
+                            max="40"
+                            step="1"
+                            value="20"
+                            oninput="updatePlatformFee(this.value)"
+                            class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-700"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                <div class="rounded-2xl bg-canvas border border-hairline p-5">
+                    <span class="text-xs font-semibold text-muted">Gross Volume</span>
+                    <p id="kpi-gross" class="text-2xl font-display font-extrabold text-ink mt-1.5">₹0</p>
+                </div>
+                <div class="rounded-2xl bg-emeraldsoft/70 border border-emerald-200/80 p-5">
+                    <span class="text-xs font-semibold text-emeraldbrand">Platform Fee Earned</span>
+                    <p id="kpi-fee" class="text-2xl font-display font-extrabold text-emeraldbrand mt-1.5">₹0</p>
+                </div>
+                <div class="rounded-2xl bg-canvas border border-hairline p-5">
+                    <span class="text-xs font-semibold text-muted">Freelancer Payouts</span>
+                    <p id="kpi-payouts" class="text-2xl font-display font-extrabold text-ink mt-1.5">₹0</p>
+                </div>
+                <div class="rounded-2xl bg-canvas border border-hairline p-5">
+                    <span class="text-xs font-semibold text-muted">Pending Withdrawals</span>
+                    <p id="kpi-pending" class="text-2xl font-display font-extrabold text-amber-700 mt-1.5">₹0</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                <!-- Live Transactions Log -->
+                <div class="xl:col-span-7 rounded-2xl border border-hairline overflow-hidden">
+                    <div class="px-5 py-3.5 bg-canvas border-b border-hairline flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-ink">Live Transactions</h3>
+                        <span id="tx-count-badge" class="text-xs font-semibold text-muted">0 orders</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="text-[11px] uppercase tracking-wider text-muted border-b border-hairline">
+                                    <th class="py-3 px-4 font-semibold">Order</th>
+                                    <th class="py-3 px-4 font-semibold">Freelancer</th>
+                                    <th class="py-3 px-4 font-semibold">Mode</th>
+                                    <th class="py-3 px-4 font-semibold text-right">Volume</th>
+                                    <th class="py-3 px-4 font-semibold text-right">Fee</th>
+                                </tr>
+                            </thead>
+                            <tbody id="owner-tx-body" class="divide-y divide-hairline"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Withdrawal Queue -->
+                <div class="xl:col-span-5 rounded-2xl border border-hairline overflow-hidden">
+                    <div class="px-5 py-3.5 bg-canvas border-b border-hairline flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-ink">Withdrawal Queue</h3>
+                        <span class="text-xs font-semibold text-muted">Owner Approval</span>
+                    </div>
+                    <div id="owner-queue-list" class="divide-y divide-hairline bg-white"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 9. FOUNDER & OWNER SPOTLIGHT ==================== -->
+        <section id="founder" class="bg-white rounded-3xl border border-hairline p-6 sm:p-8 lg:p-10 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                    <!-- Minimalist Monogram Avatar (or optional uploaded/URL preview) -->
+                    <div id="founder-avatar-wrap" class="w-20 h-20 rounded-2xl bg-ink text-white flex items-center justify-center font-display text-2xl font-extrabold tracking-tight shrink-0 overflow-hidden border border-hairline">
+                        <span id="founder-monogram">MA</span>
+                        <img id="founder-photo-img" src="" alt="Meenakshy A B preview" class="hidden w-full h-full object-cover" onerror="resetFounderPhoto()">
+                    </div>
+
+                    <div class="space-y-2 max-w-2xl">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-ink">Meenakshy A B</h2>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emeraldsoft text-emeraldbrand border border-emerald-200">
+                                Founder &amp; Platform Owner
+                            </span>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Focused on building KalaaHub as a dependable, transparent micro-freelance marketplace where independent creators earn predictable payouts and clients order with complete confidence—backed by clear fee disclosures, automated routing, and accountable settlement operations.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Optional Local Upload / URL Preview Controls -->
+                <div class="w-full lg:w-80 rounded-2xl bg-canvas border border-hairline p-4 space-y-2.5 shrink-0">
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-muted">Optional Portrait Preview</span>
+                    <div class="flex items-center gap-2">
+                        <label class="flex-1 cursor-pointer h-9 px-3 rounded-xl bg-white border border-hairline hover:bg-slate-50 text-xs font-semibold text-ink flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                            Upload File
+                            <input type="file" accept="image/*" onchange="handleFounderFileUpload(event)" class="hidden">
+                        </label>
+                        <button type="button" onclick="resetFounderPhoto()" class="h-9 px-3 rounded-xl bg-white border border-hairline hover:bg-slate-50 text-xs font-semibold text-muted transition">
+                            Reset
+                        </button>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <input
+                            type="url"
+                            id="founder-url-input"
+                            placeholder="Paste image URL..."
+                            class="flex-1 h-9 px-3 rounded-xl bg-white border border-hairline text-xs text-ink focus:outline-none focus:border-emeraldbrand"
+                        >
+                        <button type="button" onclick="applyFounderUrl()" class="h-9 px-3 rounded-xl bg-ink text-white text-xs font-semibold hover:bg-emeraldbrand transition">
+                            Apply
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 10. FOOTER ==================== -->
+    <footer class="mt-16 border-t border-hairline bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-ink">KalaaHub</span>
+                <span>·</span>
+                <span>Transparent micro-freelance infrastructure.</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-5 font-semibold text-ink">
+                <button type="button" onclick="openPolicyDrawer('terms')" class="hover:text-emeraldbrand transition">Terms</button>
+                <button type="button" onclick="openPolicyDrawer('privacy')" class="hover:text-emeraldbrand transition">Privacy</button>
+                <button type="button" onclick="openPolicyDrawer('refund')" class="hover:text-emeraldbrand transition">Refund &amp; Settlement Policy</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Bar -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-hairline px-2 py-2 flex items-center justify-around">
+        <a href="#marketplace" class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-xs font-semibold text-ink">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            <span>Market</span>
+        </a>
+        <button type="button" onclick="openWalletModal()" class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-xs font-semibold text-emeraldbrand">
+            <i data-lucide="wallet" class="w-4 h-4"></i>
+            <span>Wallet</span>
+        </button>
+        <a href="#owner-dashboard" class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-xs font-semibold text-muted">
+            <i data-lucide="sliders" class="w-4 h-4"></i>
+            <span>Owner</span>
+        </a>
+    </nav>
+
+    <!-- ==================== CHECKOUT MODAL ==================== -->
+    <div id="checkout-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/60 backdrop-blur-xs p-0 sm:p-4">
+        <div class="animate-modal bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-hairline shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
+            <div class="sticky top-0 bg-white px-6 py-4 border-b border-hairline flex items-center justify-between z-10">
+                <div>
+                    <h3 class="font-display text-base font-bold text-ink">Service Checkout</h3>
+                    <p class="text-xs text-muted">Automated split routing or escrow hold</p>
+                </div>
+                <button type="button" onclick="closeCheckoutModal()" class="p-2 rounded-xl hover:bg-canvas text-muted">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="checkout-form-pane" class="p-6 space-y-5">
+                <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-canvas border border-hairline">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div id="co-avatar" class="w-11 h-11 rounded-xl bg-ink text-white font-display font-bold text-sm flex items-center justify-center shrink-0"></div>
+                        <div class="min-w-0">
+                            <p id="co-name" class="font-bold text-ink truncate"></p>
+                            <p id="co-category" class="text-xs font-semibold text-emeraldbrand"></p>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="block text-[10px] uppercase font-semibold text-muted">Rate</span>
+                        <span id="co-price" class="font-display text-lg font-extrabold text-ink"></span>
+                    </div>
+                </div>
+
+                <!-- Mode Toggle -->
+                <div class="space-y-1.5">
+                    <span class="block text-xs font-bold uppercase tracking-wider text-muted">Settlement Mode</span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button
+                            type="button"
+                            id="mode-split-btn"
+                            onclick="setCheckoutMode('split')"
+                            class="p-3 rounded-xl border text-left transition bg-emeraldsoft border-emerald-300"
+                        >
+                            <span class="block text-xs font-bold text-emeraldbrand">Auto-Split</span>
+                            <span class="block text-[11px] text-muted">Razorpay Route / Easy Split</span>
+                        </button>
+                        <button
+                            type="button"
+                            id="mode-escrow-btn"
+                            onclick="setCheckoutMode('escrow')"
+                            class="p-3 rounded-xl border text-left transition bg-white border-hairline"
+                        >
+                            <span class="block text-xs font-bold text-ink">Escrow Wallet Hold</span>
+                            <span class="block text-[11px] text-muted">Credits available balance</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="co-brief" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Project Brief</label>
+                    <textarea id="co-brief" rows="3" placeholder="Share dimensions, reference links, deadline, or notes..." class="w-full rounded-xl border border-hairline px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emeraldbrand"></textarea>
+                </div>
+
+                <div class="rounded-2xl bg-canvas border border-hairline p-4 space-y-2 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-muted">Order Total</span>
+                        <span id="co-total" class="font-bold text-ink"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-muted">Freelancer Share (<span id="co-fl-pct">80%</span>)</span>
+                        <span id="co-fl-amt" class="font-semibold text-ink"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-muted">Platform Fee (<span id="co-fee-pct">20%</span>)</span>
+                        <span id="co-fee-amt" class="font-semibold text-emeraldbrand"></span>
+                    </div>
+                </div>
+
+                <button type="button" onclick="confirmCheckoutOrder()" class="w-full py-3.5 rounded-xl bg-ink hover:bg-emeraldbrand text-white text-sm font-bold transition">
+                    Confirm &amp; Process Order
+                </button>
+            </div>
+
+            <div id="checkout-success-pane" class="hidden p-6 text-center space-y-4">
+                <div class="w-14 h-14 rounded-2xl bg-emeraldsoft text-emeraldbrand flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h4 class="font-display text-lg font-extrabold text-ink">Order Confirmed</h4>
+                    <p id="co-ref" class="text-xs font-semibold text-emeraldbrand mt-0.5"></p>
+                </div>
+                <p id="co-summary" class="text-xs text-muted bg-canvas border border-hairline rounded-2xl p-4 leading-relaxed"></p>
+                <button type="button" onclick="closeCheckoutModal()" class="w-full py-3 rounded-xl bg-ink text-white text-sm font-semibold">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JOIN AS FREELANCER MODAL ==================== -->
+    <div id="join-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/60 backdrop-blur-xs p-0 sm:p-4">
+        <div class="animate-modal bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-hairline shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
+            <div class="sticky top-0 bg-white px-6 py-4 border-b border-hairline flex items-center justify-between z-10">
+                <div>
+                    <h3 class="font-display text-base font-bold text-ink">Join as a Freelancer</h3>
+                    <p class="text-xs text-muted">Publish live to the marketplace &amp; Wallet Center</p>
+                </div>
+                <button type="button" onclick="closeJoinModal()" class="p-2 rounded-xl hover:bg-canvas text-muted">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="submitJoinFreelancer(event)" class="p-6 space-y-4">
+                <div>
+                    <label for="jf-name" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1">Full Name</label>
+                    <input type="text" id="jf-name" required placeholder="e.g., Meera Krishnan" class="w-full h-10 px-3.5 rounded-xl border border-hairline text-sm focus:outline-none focus:border-emeraldbrand">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label for="jf-cat" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1">Category</label>
+                        <select id="jf-cat" class="w-full h-10 px-3.5 rounded-xl border border-hairline text-sm bg-white focus:outline-none focus:border-emeraldbrand">
+                            <option value="Poster Design">Poster Design</option>
+                            <option value="Video Editing">Video Editing</option>
+                            <option value="Content Writing">Content Writing</option>
+                            <option value="Logo Design">Logo Design</option>
+                            <option value="Social Media">Social Media</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="jf-rate" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1">Starting Rate (INR)</label>
+                        <input type="number" id="jf-rate" required min="100" value="599" class="w-full h-10 px-3.5 rounded-xl border border-hairline text-sm focus:outline-none focus:border-emeraldbrand">
+                    </div>
+                </div>
+                <div>
+                    <label for="jf-payout" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1">UPI ID / Bank Account Ref</label>
+                    <input type="text" id="jf-payout" required placeholder="meera@okaxis" class="w-full h-10 px-3.5 rounded-xl border border-hairline text-sm focus:outline-none focus:border-emeraldbrand">
+                </div>
+                <div>
+                    <label for="jf-tags" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1">Portfolio Tags (comma separated)</label>
+                    <input type="text" id="jf-tags" placeholder="Event Posters, Reels, Brand Kits" class="w-full h-10 px-3.5 rounded-xl border border-hairline text-sm focus:outline-none focus:border-emeraldbrand">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-ink hover:bg-emeraldbrand text-white text-sm font-bold transition">
+                    Publish Profile
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== WALLET QUICK MODAL ==================== -->
+    <div id="wallet-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/60 backdrop-blur-xs p-0 sm:p-4">
+        <div class="animate-modal bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-hairline shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
+            <div class="sticky top-0 bg-white px-6 py-4 border-b border-hairline flex items-center justify-between z-10">
+                <div>
+                    <h3 class="font-display text-base font-bold text-ink">Quick Wallet &amp; Withdraw</h3>
+                    <p class="text-xs text-muted">Minimum withdrawal ₹200 · UPI or Bank</p>
+                </div>
+                <button type="button" onclick="closeWalletModal()" class="p-2 rounded-xl hover:bg-canvas text-muted">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label for="modal-wallet-select" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1">Select Freelancer</label>
+                    <select id="modal-wallet-select" onchange="selectWalletFreelancer(this.value)" class="w-full h-10 px-3.5 rounded-xl border border-hairline text-sm font-semibold bg-white"></select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-2xl bg-emeraldsoft border border-emerald-200">
+                        <span class="block text-[10px] font-bold uppercase text-emeraldbrand">Available</span>
+                        <span id="mod-bal-available" class="text-xl font-display font-extrabold text-ink">₹0</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-canvas border border-hairline">
+                        <span class="block text-[10px] font-bold uppercase text-muted">Pending Escrow</span>
+                        <span id="mod-bal-escrow" class="text-xl font-display font-extrabold text-ink">₹0</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-2">
+                    <input type="text" id="mod-payout-ref" placeholder="UPI or Bank ref" class="flex-1 h-10 px-3 rounded-xl border border-hairline text-sm">
+                    <button type="button" onclick="savePayoutDestination('modal')" class="px-3.5 h-10 rounded-xl border border-hairline text-xs font-semibold hover:bg-canvas">Save</button>
+                </div>
+
+                <form onsubmit="submitWithdrawal(event, 'modal')" class="space-y-3 pt-2 border-t border-hairline">
+                    <input type="number" id="mod-withdraw-amount" min="200" placeholder="Amount (min ₹200)" class="w-full h-11 px-3.5 rounded-xl border border-hairline text-sm font-semibold">
+                    <div class="flex gap-2">
+                        <button type="button" onclick="setQuickWithdraw(300, 'modal')" class="px-3 py-1.5 rounded-lg border border-hairline text-xs font-semibold">₹300</button>
+                        <button type="button" onclick="setQuickWithdraw(500, 'modal')" class="px-3 py-1.5 rounded-lg border border-hairline text-xs font-semibold">₹500</button>
+                        <button type="button" onclick="setMaxWithdraw('modal')" class="px-3 py-1.5 rounded-lg bg-emeraldsoft text-emeraldbrand text-xs font-semibold">Max</button>
+                    </div>
+                    <p id="mod-withdraw-error" class="hidden text-xs font-semibold text-rose-600"></p>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-emeraldbrand hover:bg-emerald-800 text-white text-sm font-bold transition">
+                        Request Withdrawal
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== POLICY DRAWER ==================== -->
+    <div id="policy-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-ink/50 backdrop-blur-xs">
+        <div class="animate-modal bg-white w-full max-w-md h-full border-l border-hairline flex flex-col justify-between p-6 overflow-y-auto">
+            <div class="space-y-4">
+                <div class="flex items-center justify-between border-b border-hairline pb-4">
+                    <h3 id="policy-title" class="font-display text-lg font-bold text-ink">Policy</h3>
+                    <button type="button" onclick="closePolicyDrawer()" class="p-2 rounded-xl hover:bg-canvas text-muted">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div id="policy-body" class="space-y-3 text-sm text-muted leading-relaxed"></div>
+            </div>
+            <button type="button" onclick="closePolicyDrawer()" class="mt-6 w-full py-3 rounded-xl bg-ink text-white text-sm font-semibold">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-ink text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xl flex items-center gap-2">
+        <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-msg"></span>
+    </div>
+
+    <script>
+        const CATEGORIES = ['All', 'Poster Design', 'Video Editing', 'Content Writing', 'Logo Design', 'Social Media'];
+
+        const FAQS = [
+            {
+                q: 'What is the difference between Auto-Split and Escrow Wallet Hold?',
+                a: 'Auto-Split routes the freelancer payout and Platform Fee concurrently at checkout (modeled on Razorpay Route / Cashfree Easy Split). Escrow Wallet Hold credits the freelancer’s Available Balance upon order confirmation so clients and creators can verify deliverables before withdrawal.'
+            },
+            {
+                q: 'How do UPI and bank withdrawals work?',
+                a: 'Freelancers can save a UPI ID or bank reference in the Wallet Center and submit withdrawal requests starting at ₹200. Requests enter the Owner Dashboard queue and move to Settled once approved.'
+            },
+            {
+                q: 'What is the minimum payout threshold?',
+                a: 'The minimum withdrawal amount is ₹200 per request, keeping settlement fees proportionate for micro-freelance jobs.'
+            },
+            {
+                q: 'How are disputes and revisions handled?',
+                a: 'Orders placed under Escrow Wallet Hold remain auditable in the transaction log with the submitted project brief until final acceptance.'
+            }
+        ];
+
+        const POLICIES = {
+            terms: {
+                title: 'Terms of Service',
+                paragraphs: [
+                    'KalaaHub operates as a micro-freelance discovery and settlement layer connecting independent creators with clients.',
+                    'All Platform Fee rates are disclosed before checkout and apply consistently across Auto-Split and Escrow Wallet Hold transactions.',
+                    'Freelancers are responsible for accurate UPI or bank payout references and timely delivery of agreed briefs.'
+                ]
+            },
+            privacy: {
+                title: 'Privacy Policy',
+                paragraphs: [
+                    'KalaaHub collects only the profile, brief, and payout reference details required to route orders and maintain audit logs.',
+                    'Uploaded portrait previews in the Founder spotlight remain local to your browser session unless hosted on an external URL.'
+                ]
+            },
+            refund: {
+                title: 'Refund & Settlement Policy',
+                paragraphs: [
+                    'Escrow Wallet Hold orders may be reviewed prior to withdrawal approval. Completed Auto-Split settlements follow payment gateway routing rules.',
+                    'Withdrawals of ₹200 or more are processed in the Owner Dashboard queue and marked Settled upon completion.'
+                ]
+            }
+        };
+
+        let state = {
+            platformFeePct: 20,
+            activeCategory: 'All',
+            searchQuery: '',
+            sortBy: 'rating-desc',
+            selectedWalletId: 1,
+            checkoutFreelancerId: null,
+            checkoutMode: 'split',
+            freelancers: [
+                { id: 1, name: 'Arjun Nair', category: 'Poster Design', rating: 4.9, completed: 54, price: 499, delivery: '24 hrs', tags: ['Launch Posters', 'Event Flyers', 'Print Ready'], payoutRef: 'arjun.design@okaxis', available: 1480, escrow: 399, earned: 2450, withdrawn: 571, initials: 'AN' },
+                { id: 2, name: 'Neha Krishnan', category: 'Video Editing', rating: 4.8, completed: 41, price: 899, delivery: '48 hrs', tags: ['Reels & Shorts', 'Color Grade', 'Captions'], payoutRef: 'neha.cuts@okhdfc', available: 2120, escrow: 719, earned: 3890, withdrawn: 1051, initials: 'NK' },
+                { id: 3, name: 'Farhan Siddiqui', category: 'Logo Design', rating: 5.0, completed: 67, price: 1199, delivery: '2 days', tags: ['Wordmarks', 'Brand Guide', 'Vector SVG'], payoutRef: 'farhan.brand@oksbi', available: 960, escrow: 0, earned: 4120, withdrawn: 3160, initials: 'FS' },
+                { id: 4, name: 'Divya Menon', category: 'Content Writing', rating: 4.9, completed: 33, price: 550, delivery: '24 hrs', tags: ['Ad Scripts', 'Landing Copy', 'SEO Articles'], payoutRef: 'divya.copy@okicici', available: 780, escrow: 440, earned: 1940, withdrawn: 720, initials: 'DM' },
+                { id: 5, name: 'Vikram Das', category: 'Social Media', rating: 4.8, completed: 28, price: 1499, delivery: '3 days', tags: ['Content Calendar', 'Carousels', 'Growth Audit'], payoutRef: 'vikram.smm@okaxis', available: 1340, escrow: 0, earned: 2840, withdrawn: 1500, initials: 'VD' },
+                { id: 6, name: 'Ananya Rao', category: 'Poster Design', rating: 4.9, completed: 46, price: 450, delivery: '18 hrs', tags: ['Menus', 'Thumbnails', 'Promo Kits'], payoutRef: 'ananya.art@okhdfc', available: 640, escrow: 360, earned: 1750, withdrawn: 750, initials: 'AR' }
+            ],
+            transactions: [
+                { ref: 'KH-3011', freelancer: 'Arjun Nair', mode: 'Auto-Split', total: 500, fee: 100, payout: 400 },
+                { ref: 'KH-3012', freelancer: 'Neha Krishnan', mode: 'Escrow', total: 900, fee: 180, payout: 720 },
+                { ref: 'KH-3013', freelancer: 'Farhan Siddiqui', mode: 'Auto-Split', total: 1200, fee: 240, payout: 960 }
+            ],
+            withdrawals: [
+                { ref: 'WD-901', freelancerId: 1, freelancer: 'Arjun Nair', destination: 'arjun.design@okaxis', amount: 571, status: 'Settled' },
+                { ref: 'WD-902', freelancerId: 2, freelancer: 'Neha Krishnan', destination: 'neha.cuts@okhdfc', amount: 500, status: 'Processing' },
+                { ref: 'WD-903', freelancerId: 4, freelancer: 'Divya Menon', destination: 'divya.copy@okicici', amount: 350, status: 'Processing' }
+            ]
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCategoryPills();
+            renderFaq();
+            renderFreelancers();
+            syncWalletSelectors();
+            renderWalletSection();
+            renderOwnerDashboard();
+            syncFeeUI();
+            lucide.createIcons();
+        });
+
+        // Category & Search & Sort
+        function renderCategoryPills() {
+            const wrap = document.getElementById('category-pills');
+            wrap.innerHTML = CATEGORIES.map(cat => {
+                const active = cat === state.activeCategory;
+                return `<button type="button" onclick="setCategory('${cat}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${active ? 'bg-ink text-white' : 'bg-white text-muted border border-hairline hover:text-ink'}">${cat}</button>`;
+            }).join('');
+        }
+
+        function setCategory(cat) {
+            state.activeCategory = cat;
+            renderCategoryPills();
+            renderFreelancers();
+        }
+
+        function handleSearch(val) {
+            state.searchQuery = val.trim().toLowerCase();
+            renderFreelancers();
+        }
+
+        function handleSort(val) {
+            state.sortBy = val;
+            renderFreelancers();
+        }
+
+        function resetFilters() {
+            state.activeCategory = 'All';
+            state.searchQuery = '';
+            state.sortBy = 'rating-desc';
+            document.getElementById('search-input').value = '';
+            document.getElementById('sort-select').value = 'rating-desc';
+            renderCategoryPills();
+            renderFreelancers();
+        }
+
+        function renderFreelancers() {
+            const grid = document.getElementById('freelancer-grid');
+            const empty = document.getElementById('empty-state');
+
+            let list = state.freelancers.filter(f => {
+                const matchCat = state.activeCategory === 'All' || f.category === state.activeCategory;
+                const hay = `${f.name} ${f.category} ${f.tags.join(' ')}`.toLowerCase();
+                const matchQ = !state.searchQuery || hay.includes(state.searchQuery);
+                return matchCat && matchQ;
+            });
+
+            if (state.sortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
+            else if (state.sortBy === 'price-desc') list.sort((a, b) => b.price - a.price);
+            else list.sort((a, b) => b.rating - a.rating);
+
+            document.getElementById('stat-freelancers').textContent = state.freelancers.length;
+
+            if (!list.length) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = list.map(f => `
+                <article class="bg-white rounded-2xl border border-hairline p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-emerald-300 transition flex flex-col justify-between gap-5">
+                    <div class="space-y-4">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-11 h-11 rounded-xl bg-ink text-white font-display font-bold text-sm flex items-center justify-center shrink-0">${f.initials}</div>
+                                <div class="min-w-0">
+                                    <h3 class="font-bold text-ink truncate">${esc(f.name)}</h3>
+                                    <p class="text-xs font-semibold text-emeraldbrand">${esc(f.category)}</p>
+                                </div>
+                            </div>
+                            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-canvas border border-hairline text-xs font-bold text-ink shrink-0">
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                                ${f.rating.toFixed(1)}
+                            </span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5">
+                            ${f.tags.map(t => `<span class="px-2.5 py-1 rounded-lg bg-canvas border border-hairline text-[11px] font-medium text-muted">${esc(t)}</span>`).join('')}
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs text-muted bg-canvas/80 rounded-xl px-3 py-2 border border-hairline/70">
+                            <span>${f.completed} orders · ${esc(f.delivery)}</span>
+                            <span class="font-semibold text-emeraldbrand">Bal: ₹${f.available.toLocaleString('en-IN')}</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-hairline flex items-center justify-between gap-2">
+                        <div>
+                            <span class="block text-[10px] uppercase font-semibold text-muted">Starts at</span>
+                            <span class="font-display text-lg font-extrabold text-ink">₹${f.price.toLocaleString('en-IN')}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openWalletModal(${f.id})" class="px-3 py-2 rounded-xl border border-hairline hover:bg-canvas text-xs font-semibold text-ink transition">
+                                Wallet &amp; Withdraw
+                            </button>
+                            <button type="button" onclick="openCheckoutModal(${f.id})" class="px-3.5 py-2 rounded-xl bg-ink hover:bg-emeraldbrand text-white text-xs font-bold transition">
+                                Book Service
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // FAQ Accordion
+        function renderFaq() {
+            const list = document.getElementById('faq-list');
+            list.innerHTML = FAQS.map((item, idx) => `
+                <div class="py-3.5">
+                    <button type="button" onclick="toggleFaq(${idx})" class="w-full flex items-center justify-between gap-4 text-left">
+                        <span class="text-sm font-bold text-ink">${esc(item.q)}</span>
+                        <i id="faq-icon-${idx}" data-lucide="chevron-down" class="w-4 h-4 text-muted shrink-0 transition-transform"></i>
+                    </button>
+                    <p id="faq-ans-${idx}" class="hidden mt-2 text-sm text-muted leading-relaxed pr-6">${esc(item.a)}</p>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function toggleFaq(idx) {
+            const ans = document.getElementById(`faq-ans-${idx}`);
+            const icon = document.getElementById(`faq-icon-${idx}`);
+            const opening = ans.classList.contains('hidden');
+            ans.classList.toggle('hidden', !opening);
+            icon.style.transform = opening ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        // Platform Fee Sync
+        function updatePlatformFee(val) {
+            state.platformFeePct = Math.min(40, Math.max(10, parseInt(val, 10) || 20));
+            syncFeeUI();
+            if (state.checkoutFreelancerId) syncCheckoutBreakdown();
+        }
+
+        function syncFeeUI() {
+            const pct = state.platformFeePct;
+            document.getElementById('hero-fee-pill').textContent = `Automated Split & Escrow · ${pct}% Platform Fee`;
+            document.getElementById('stat-fee-pct').textContent = `${pct}%`;
+            document.getElementById('dash-fee-label').textContent = `${pct}%`;
+            document.getElementById('platform-fee-slider').value = pct;
+        }
+
+        // Checkout Modal
+        function openCheckoutModal(id) {
+            const f = state.freelancers.find(x => x.id === id);
+            if (!f) return;
+            state.checkoutFreelancerId = id;
+            state.checkoutMode = 'split';
+            setCheckoutMode('split');
+
+            document.getElementById('co-avatar').textContent = f.initials;
+            document.getElementById('co-name').textContent = f.name;
+            document.getElementById('co-category').textContent = f.category;
+            document.getElementById('co-price').textContent = `₹${f.price.toLocaleString('en-IN')}`;
+            document.getElementById('co-brief').value = '';
+            syncCheckoutBreakdown();
+
+            document.getElementById('checkout-form-pane').classList.remove('hidden');
+            document.getElementById('checkout-success-pane').classList.add('hidden');
+            document.getElementById('checkout-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function setCheckoutMode(mode) {
+            state.checkoutMode = mode;
+            const splitBtn = document.getElementById('mode-split-btn');
+            const escrowBtn = document.getElementById('mode-escrow-btn');
+            if (mode === 'split') {
+                splitBtn.className = 'p-3 rounded-xl border text-left transition bg-emeraldsoft border-emerald-300';
+                escrowBtn.className = 'p-3 rounded-xl border text-left transition bg-white border-hairline';
+            } else {
+                escrowBtn.className = 'p-3 rounded-xl border text-left transition bg-emeraldsoft border-emerald-300';
+                splitBtn.className = 'p-3 rounded-xl border text-left transition bg-white border-hairline';
+            }
+        }
+
+        function syncCheckoutBreakdown() {
+            const f = state.freelancers.find(x => x.id === state.checkoutFreelancerId);
+            if (!f) return;
+            const fee = Math.round((f.price * state.platformFeePct) / 100);
+            const payout = f.price - fee;
+            document.getElementById('co-total').textContent = `₹${f.price.toLocaleString('en-IN')}`;
+            document.getElementById('co-fl-pct').textContent = `${100 - state.platformFeePct}%`;
+            document.getElementById('co-fee-pct').textContent = `${state.platformFeePct}%`;
+            document.getElementById('co-fl-amt').textContent = `₹${payout.toLocaleString('en-IN')}`;
+            document.getElementById('co-fee-amt').textContent = `₹${fee.toLocaleString('en-IN')}`;
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+            state.checkoutFreelancerId = null;
+        }
+
+        function confirmCheckoutOrder() {
+            const f = state.freelancers.find(x => x.id === state.checkoutFreelancerId);
+            if (!f) return;
+            const fee = Math.round((f.price * state.platformFeePct) / 100);
+            const payout = f.price - fee;
+            const ref = `KH-${3011 + state.transactions.length}`;
+            const modeLabel = state.checkoutMode === 'split' ? 'Auto-Split' : 'Escrow';
+
+            state.transactions.unshift({ ref, freelancer: f.name, mode: modeLabel, total: f.price, fee, payout });
+            f.completed += 1;
+            f.earned += payout;
+            if (state.checkoutMode === 'escrow') {
+                f.available += payout;
+            }
+
+            document.getElementById('co-ref').textContent = `Order #${ref}`;
+            document.getElementById('co-summary').textContent =
+                state.checkoutMode === 'split'
+                    ? `₹${f.price.toLocaleString('en-IN')} routed automatically: ₹${payout.toLocaleString('en-IN')} to ${f.name} and ₹${fee.toLocaleString('en-IN')} Platform Fee.`
+                    : `₹${f.price.toLocaleString('en-IN')} held & credited: ₹${payout.toLocaleString('en-IN')} added to ${f.name}’s Available Balance; ₹${fee.toLocaleString('en-IN')} Platform Fee recorded.`;
+
+            document.getElementById('checkout-form-pane').classList.add('hidden');
+            document.getElementById('checkout-success-pane').classList.remove('hidden');
+
+            renderFreelancers();
+            renderWalletSection();
+            renderOwnerDashboard();
+            toast(`Order #${ref} confirmed.`);
+            lucide.createIcons();
+        }
+
+        // Join Modal
+        function openJoinModal() {
+            document.getElementById('join-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+        function closeJoinModal() {
+            document.getElementById('join-modal').classList.add('hidden');
+        }
+
+        function submitJoinFreelancer(e) {
+            e.preventDefault();
+            const name = document.getElementById('jf-name').value.trim();
+            const category = document.getElementById('jf-cat').value;
+            const price = Math.max(100, parseInt(document.getElementById('jf-rate').value, 10) || 599);
+            const payoutRef = document.getElementById('jf-payout').value.trim();
+            const rawTags = document.getElementById('jf-tags').value.trim();
+            const tags = rawTags ? rawTags.split(',').map(s => s.trim()).filter(Boolean).slice(0, 3) : [category, 'Verified'];
+            const initials = name.split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase() || 'KH';
+
+            const newId = Date.now();
+            state.freelancers.unshift({
+                id: newId, name, category, rating: 5.0, completed: 0, price, delivery: '24 hrs',
+                tags, payoutRef, available: 300, escrow: 0, earned: 300, withdrawn: 0, initials
+            });
+            state.selectedWalletId = newId;
+
+            e.target.reset();
+            closeJoinModal();
+            resetFilters();
+            syncWalletSelectors();
+            renderWalletSection();
+            toast(`${name} added to KalaaHub.`);
+        }
+
+        // Wallet & Withdraw
+        function openWalletModal(id) {
+            if (id) state.selectedWalletId = id;
+            syncWalletSelectors();
+            renderWalletSection();
+            document.getElementById('wallet-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeWalletModal() {
+            document.getElementById('wallet-modal').classList.add('hidden');
+        }
+
+        function syncWalletSelectors() {
+            const opts = state.freelancers.map(f => `<option value="${f.id}" ${f.id === state.selectedWalletId ? 'selected' : ''}>${esc(f.name)} (${esc(f.category)})</option>`).join('');
+            document.getElementById('section-wallet-select').innerHTML = opts;
+            document.getElementById('modal-wallet-select').innerHTML = opts;
+        }
+
+        function selectWalletFreelancer(id) {
+            state.selectedWalletId = parseInt(id, 10);
+            syncWalletSelectors();
+            renderWalletSection();
+        }
+
+        function renderWalletSection() {
+            const f = state.freelancers.find(x => x.id === state.selectedWalletId) || state.freelancers[0];
+            if (!f) return;
+
+            document.getElementById('sec-bal-available').textContent = `₹${f.available.toLocaleString('en-IN')}`;
+            document.getElementById('sec-bal-escrow').textContent = `₹${f.escrow.toLocaleString('en-IN')}`;
+            document.getElementById('sec-bal-earned').textContent = `₹${f.earned.toLocaleString('en-IN')}`;
+            document.getElementById('sec-bal-withdrawn').textContent = `₹${f.withdrawn.toLocaleString('en-IN')}`;
+            document.getElementById('sec-payout-ref').value = f.payoutRef;
+
+            document.getElementById('mod-bal-available').textContent = `₹${f.available.toLocaleString('en-IN')}`;
+            document.getElementById('mod-bal-escrow').textContent = `₹${f.escrow.toLocaleString('en-IN')}`;
+            document.getElementById('mod-payout-ref').value = f.payoutRef;
+
+            const histBody = document.getElementById('wallet-history-body');
+            histBody.innerHTML = state.withdrawals.map(w => {
+                const badge = w.status === 'Settled'
+                    ? 'bg-emeraldsoft text-emeraldbrand border-emerald-200'
+                    : 'bg-amber-50 text-amber-800 border-amber-200';
+                return `
+                    <tr>
+                        <td class="py-3 px-4 font-semibold text-ink">#${esc(w.ref)}</td>
+                        <td class="py-3 px-4 text-ink">${esc(w.freelancer)}</td>
+                        <td class="py-3 px-4 text-muted text-xs">${esc(w.destination)}</td>
+                        <td class="py-3 px-4 text-right font-bold text-ink">₹${w.amount.toLocaleString('en-IN')}</td>
+                        <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${badge}">${w.status}</span></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function savePayoutDestination(source) {
+            const f = state.freelancers.find(x => x.id === state.selectedWalletId);
+            if (!f) return;
+            const inputId = source === 'modal' ? 'mod-payout-ref' : 'sec-payout-ref';
+            const val = document.getElementById(inputId).value.trim();
+            if (!val) return;
+            f.payoutRef = val;
+            renderWalletSection();
+            toast('Payout destination saved.');
+        }
+
+        function setQuickWithdraw(amount, source) {
+            document.getElementById(source === 'modal' ? 'mod-withdraw-amount' : 'sec-withdraw-amount').value = amount;
+        }
+
+        function setMaxWithdraw(source) {
+            const f = state.freelancers.find(x => x.id === state.selectedWalletId);
+            if (!f) return;
+            document.getElementById(source === 'modal' ? 'mod-withdraw-amount' : 'sec-withdraw-amount').value = f.available;
+        }
+
+        function submitWithdrawal(e, source) {
+            e.preventDefault();
+            const isModal = source === 'modal';
+            const amtInput = document.getElementById(isModal ? 'mod-withdraw-amount' : 'sec-withdraw-amount');
+            const errEl = document.getElementById(isModal ? 'mod-withdraw-error' : 'sec-withdraw-error');
+            const amount = parseInt(amtInput.value, 10);
+            const f = state.freelancers.find(x => x.id === state.selectedWalletId);
+
+            errEl.classList.add('hidden');
+            if (!f) return;
+            if (!amount || amount < 200) {
+                errEl.textContent = 'Minimum withdrawal amount is ₹200.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (amount > f.available) {
+                errEl.textContent = `Amount exceeds Available Balance (₹${f.available.toLocaleString('en-IN')}).`;
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            f.available -= amount;
+            f.withdrawn += amount;
+            const ref = `WD-${901 + state.withdrawals.length}`;
+            state.withdrawals.unshift({
+                ref, freelancerId: f.id, freelancer: f.name, destination: f.payoutRef, amount, status: 'Processing'
+            });
+
+            amtInput.value = '';
+            renderFreelancers();
+            renderWalletSection();
+            renderOwnerDashboard();
+            toast(`Withdrawal #${ref} queued for approval.`);
+        }
+
+        // Owner Dashboard
+        function renderOwnerDashboard() {
+            const gross = state.transactions.reduce((s, t) => s + t.total, 0);
+            const fee = state.transactions.reduce((s, t) => s + t.fee, 0);
+            const payouts = state.transactions.reduce((s, t) => s + t.payout, 0);
+            const pending = state.withdrawals.filter(w => w.status === 'Processing').reduce((s, w) => s + w.amount, 0);
+
+            document.getElementById('kpi-gross').textContent = `₹${gross.toLocaleString('en-IN')}`;
+            document.getElementById('kpi-fee').textContent = `₹${fee.toLocaleString('en-IN')}`;
+            document.getElementById('kpi-payouts').textContent = `₹${payouts.toLocaleString('en-IN')}`;
+            document.getElementById('kpi-pending').textContent = `₹${pending.toLocaleString('en-IN')}`;
+            document.getElementById('tx-count-badge').textContent = `${state.transactions.length} orders`;
+
+            document.getElementById('owner-tx-body').innerHTML = state.transactions.map(t => `
+                <tr>
+                    <td class="py-3 px-4 font-semibold text-ink">#${esc(t.ref)}</td>
+                    <td class="py-3 px-4 text-ink">${esc(t.freelancer)}</td>
+                    <td class="py-3 px-4 text-xs text-muted">${esc(t.mode)}</td>
+                    <td class="py-3 px-4 text-right font-semibold text-ink">₹${t.total.toLocaleString('en-IN')}</td>
+                    <td class="py-3 px-4 text-right font-bold text-emeraldbrand">+₹${t.fee.toLocaleString('en-IN')}</td>
+                </tr>
+            `).join('');
+
+            const qList = document.getElementById('owner-queue-list');
+            qList.innerHTML = state.withdrawals.map((w, idx) => `
+                <div class="p-4 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="text-sm font-bold text-ink truncate">${esc(w.freelancer)} · ₹${w.amount.toLocaleString('en-IN')}</p>
+                        <p class="text-xs text-muted truncate">#${esc(w.ref)} · ${esc(w.destination)}</p>
+                    </div>
+                    ${w.status === 'Processing'
+                        ? `<button type="button" onclick="settleWithdrawal(${idx})" class="px-3 py-1.5 rounded-xl bg-ink hover:bg-emeraldbrand text-white text-xs font-semibold shrink-0 transition">Approve &amp; Settle</button>`
+                        : `<span class="px-2.5 py-1 rounded-full bg-emeraldsoft text-emeraldbrand text-xs font-semibold shrink-0">Settled</span>`
+                    }
+                </div>
+            `).join('');
+        }
+
+        function settleWithdrawal(idx) {
+            const w = state.withdrawals[idx];
+            if (!w || w.status === 'Settled') return;
+            w.status = 'Settled';
+            renderWalletSection();
+            renderOwnerDashboard();
+            toast(`Withdrawal #${w.ref} settled.`);
+        }
+
+        // Founder Optional Photo Preview
+        function handleFounderFileUpload(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = document.getElementById('founder-photo-img');
+                img.src = reader.result;
+                img.classList.remove('hidden');
+                document.getElementById('founder-monogram').classList.add('hidden');
+                toast('Local portrait preview applied.');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyFounderUrl() {
+            const url = document.getElementById('founder-url-input').value.trim();
+            if (!url) return;
+            const img = document.getElementById('founder-photo-img');
+            img.src = url;
+            img.classList.remove('hidden');
+            document.getElementById('founder-monogram').classList.add('hidden');
+            toast('Portrait URL applied.');
+        }
+
+        function resetFounderPhoto() {
+            const img = document.getElementById('founder-photo-img');
+            img.src = '';
+            img.classList.add('hidden');
+            document.getElementById('founder-monogram').classList.remove('hidden');
+            document.getElementById('founder-url-input').value = '';
+        }
+
+        // Policy Drawer
+        function openPolicyDrawer(key) {
+            const p = POLICIES[key] || POLICIES.terms;
+            document.getElementById('policy-title').textContent = p.title;
+            document.getElementById('policy-body').innerHTML = p.paragraphs.map(t => `<p>${esc(t)}</p>`).join('');
+            document.getElementById('policy-drawer').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closePolicyDrawer() {
+            document.getElementById('policy-drawer').classList.add('hidden');
+        }
+
+        // Helpers
+        function esc(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        let toastTimeout = null;
+        function toast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => el.classList.add('hidden'), 2800);
+        }
+    </script>
+</body>
+</html>
+```
